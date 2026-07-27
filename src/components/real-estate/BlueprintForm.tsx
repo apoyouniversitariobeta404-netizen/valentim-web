@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import gsap from "gsap";
@@ -20,28 +21,36 @@ import {
 import { submitBlueprint } from "@/lib/actions";
 
 const STEPS = [
-  { title: "Su perfil", subtitle: "Cuéntenos quién es usted." },
-  { title: "Su visión", subtitle: "Defina su horizonte y la casa que imagina." },
+  { title: "¿Qué tipo de inversionista eres?", subtitle: "Cuéntenos quién es usted." },
+  { title: "Su inversión", subtitle: "Defina su cuota inicial y cuándo quiere iniciar." },
   { title: "Contacto", subtitle: "Para enviarle su diagnóstico." },
 ];
 
 const ADVISORS = [
-  { name: "David Celis", phone: "573224685454", display: "322 468 5454" },
-  { name: "Julieth Rubiano", phone: "573502401925", display: "350 240 1925" },
+  {
+    name: "David Celis",
+    phone: "573224685454",
+    display: "322 468 5454",
+    photo: "/images/team/david-celis.png",
+  },
+  {
+    name: "Julieth Rubiano",
+    phone: "573502401925",
+    display: "350 240 1925",
+    photo: "/images/team/julieth-rubiano.jpg",
+  },
 ] as const;
 
 const PROFILE_OPTIONS = [
   { value: "inversionista", label: "Inversionista" },
   { value: "primera_vivienda", label: "Primera vivienda" },
-  { value: "reubicacion", label: "Reubicación" },
   { value: "patrimonio_familiar", label: "Patrimonio familiar" },
 ] as const;
 
-const BUDGET_OPTIONS = [
-  { value: "<150k", label: "Menos de $150k" },
-  { value: "150k-350k", label: "$150k – $350k" },
-  { value: "350k-750k", label: "$350k – $750k" },
-  { value: ">750k", label: "Más de $750k" },
+const DOWN_PAYMENT_OPTIONS = [
+  { value: "3-5", label: "$3 – $5 millones" },
+  { value: "5-8", label: "$5 – $8 millones" },
+  { value: "8+", label: "$8 millones o más" },
 ] as const;
 
 const TIMELINE_OPTIONS = [
@@ -164,12 +173,21 @@ export default function BlueprintForm() {
               rel="noopener noreferrer"
               className="group flex items-center justify-between rounded-2xl border border-white/15 bg-white/5 px-6 py-4 text-left transition-all duration-300 hover:border-accent/50 hover:bg-white/10"
             >
-              <span>
-                <span className="block text-sm font-medium text-foreground">
-                  {advisor.name}
-                </span>
-                <span className="block text-xs text-foreground/50">
-                  {advisor.display}
+              <span className="flex items-center gap-4">
+                <Image
+                  src={advisor.photo}
+                  alt={advisor.name}
+                  width={44}
+                  height={44}
+                  className="rounded-full object-cover"
+                />
+                <span>
+                  <span className="block text-sm font-medium text-foreground">
+                    {advisor.name}
+                  </span>
+                  <span className="block text-xs text-foreground/50">
+                    {advisor.display}
+                  </span>
                 </span>
               </span>
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366] transition-colors group-hover:bg-[#25D366] group-hover:text-background">
@@ -234,28 +252,28 @@ export default function BlueprintForm() {
             <>
               <div>
                 <label className="mb-3 block text-xs uppercase tracking-wider text-foreground/50">
-                  Rango de inversión
+                  ¿Cuentas con una cuota inicial de...?
                 </label>
                 <Controller
                   control={control}
-                  name="budget"
+                  name="downPayment"
                   render={({ field }) => (
                     <OptionGrid
-                      options={BUDGET_OPTIONS}
+                      options={DOWN_PAYMENT_OPTIONS}
                       value={field.value}
                       onChange={field.onChange}
                     />
                   )}
                 />
-                {errors.budget && (
+                {errors.downPayment && (
                   <p className="mt-2 text-xs text-red-400">
-                    {errors.budget.message}
+                    {errors.downPayment.message}
                   </p>
                 )}
               </div>
               <div>
                 <label className="mb-3 block text-xs uppercase tracking-wider text-foreground/50">
-                  Horizonte de tiempo
+                  ¿Cuándo quiere iniciar su inversión en un lote?
                 </label>
                 <Controller
                   control={control}
@@ -271,22 +289,6 @@ export default function BlueprintForm() {
                 {errors.timeline && (
                   <p className="mt-2 text-xs text-red-400">
                     {errors.timeline.message}
-                  </p>
-                )}
-              </div>
-              <div>
-                <label className="mb-3 block text-xs uppercase tracking-wider text-foreground/50">
-                  ¿Cómo imagina la casa que construirá en su lote?
-                </label>
-                <textarea
-                  {...register("homeVision")}
-                  rows={4}
-                  placeholder="Ej: una casa de descanso familiar con piscina y jardín para recibir a mis nietos..."
-                  className="w-full resize-none rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-sm text-foreground placeholder:text-foreground/40 outline-none transition-colors focus:border-accent"
-                />
-                {errors.homeVision && (
-                  <p className="mt-2 text-xs text-red-400">
-                    {errors.homeVision.message}
                   </p>
                 )}
               </div>

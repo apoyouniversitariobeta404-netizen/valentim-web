@@ -47,8 +47,8 @@ export default function Hero() {
       className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-background"
     >
       <Image
-        src="/images/hero-lot.jpeg"
-        alt="Terreno urbano Valentim Inmobiliaria en el Tolima, listo para construir su futura vivienda"
+        src="/images/projects/hero/lote-real.png"
+        alt="Foto real de lote urbano Valentim Inmobiliaria en Melgar, Tolima"
         fill
         priority
         className="absolute inset-0 h-full w-full object-cover opacity-40"
