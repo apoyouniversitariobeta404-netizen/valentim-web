@@ -3,10 +3,15 @@
 import { Resend } from "resend";
 import { blueprintSchema, type BlueprintFormValues } from "@/lib/blueprint-schema";
 
-const NOTIFY_EMAILS = [
-  "apoyouniversitariobeta404@gmail.com",
-  "inmobiliariavalentim@gmail.com",
-];
+// IMPORTANTE: mientras no se verifique un dominio propio en resend.com/domains,
+// la cuenta de Resend (modo sandbox) SOLO entrega correos a la dirección del
+// dueño de la cuenta — isoacha@gmail.com, confirmado por el propio mensaje de
+// error de Resend. Cualquier otra dirección en este array hace que Resend
+// rechace el envío completo (403), no solo la ignora. Reenviar manualmente
+// desde isoacha@gmail.com al equipo mientras tanto. En cuanto se verifique un
+// dominio, restaurar aquí los correos reales:
+// ["apoyouniversitariobeta404@gmail.com", "inmobiliariavalentim@gmail.com"]
+const NOTIFY_EMAILS = ["isoacha@gmail.com"];
 
 const PROFILE_LABELS: Record<BlueprintFormValues["profile"], string> = {
   inversionista: "Inversionista",
