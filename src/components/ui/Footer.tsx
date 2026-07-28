@@ -3,7 +3,7 @@ import { Mail, MapPin, MessageCircle } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-white/10 bg-background px-6 py-16 sm:px-8">
+    <footer className="w-full border-t border-foreground/10 bg-background px-6 py-16 sm:px-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 text-center">
         <Image
           src="/images/logo.jpeg"

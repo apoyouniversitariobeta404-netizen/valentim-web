@@ -51,7 +51,7 @@ export default async function PropertyDetailPage({ params }: Props) {
             {property.images.map((src, i) => (
               <div
                 key={src}
-                className={`relative h-72 overflow-hidden rounded-3xl border border-white/10 sm:h-96 ${
+                className={`relative h-72 overflow-hidden rounded-3xl border border-foreground/10 sm:h-96 ${
                   i === 0 ? "sm:col-span-2 sm:row-span-2" : ""
                 }`}
               >
@@ -72,7 +72,7 @@ export default async function PropertyDetailPage({ params }: Props) {
           <div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-[1.4fr_1fr]">
             <div>
               {property.tag && (
-                <span className="mb-4 inline-block rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-foreground/80">
+                <span className="mb-4 inline-block rounded-full border border-foreground/20 bg-foreground/[0.03] px-4 py-1.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-foreground/80">
                   {property.tag}
                 </span>
               )}
@@ -111,7 +111,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                 ))}
               </ul>
 
-              <div className="mt-12 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-md">
+              <div className="mt-12 rounded-3xl border border-foreground/10 bg-foreground/[0.03] p-8 backdrop-blur-md">
                 <h2 className="font-serif text-xl font-light text-foreground sm:text-2xl">
                   Ficha Técnica
                 </h2>
@@ -130,7 +130,7 @@ export default async function PropertyDetailPage({ params }: Props) {
               </div>
             </div>
 
-            <aside className="h-fit rounded-3xl border border-white/15 bg-white/5 p-8 backdrop-blur-md">
+            <aside className="h-fit rounded-3xl border border-foreground/15 bg-foreground/[0.03] p-8 backdrop-blur-md">
               <span className="text-xs uppercase tracking-[0.2em] text-foreground/50">
                 Precio
               </span>
@@ -150,7 +150,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-4 text-sm font-medium uppercase tracking-wider text-foreground backdrop-blur-md transition-all duration-300 hover:border-white/40 hover:bg-white/10"
+                className="mt-3 flex items-center justify-center gap-2 rounded-full border border-foreground/20 bg-foreground/[0.03] px-6 py-4 text-sm font-medium uppercase tracking-wider text-foreground backdrop-blur-md transition-all duration-300 hover:border-foreground/30 hover:bg-foreground/[0.06]"
               >
                 <MessageCircle className="h-4 w-4" />
                 Preguntar por WhatsApp

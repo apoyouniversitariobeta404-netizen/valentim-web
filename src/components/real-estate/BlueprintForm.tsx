@@ -85,7 +85,7 @@ function OptionGrid<T extends string>({
           className={`flex items-center justify-between rounded-2xl border px-6 py-5 text-left text-sm font-medium transition-all duration-300 ${
             value === opt.value
               ? "border-accent bg-accent/10 text-foreground"
-              : "border-white/15 bg-white/5 text-foreground/70 hover:border-white/30 hover:bg-white/10"
+              : "border-foreground/15 bg-foreground/[0.03] text-foreground/70 hover:border-foreground/30 hover:bg-foreground/[0.06]"
           }`}
         >
           {opt.label}
@@ -150,7 +150,7 @@ export default function BlueprintForm() {
 
   if (submitted) {
     return (
-      <div className="mx-auto flex max-w-lg flex-col items-center rounded-3xl border border-white/15 bg-white/5 px-8 py-16 text-center backdrop-blur-md">
+      <div className="mx-auto flex max-w-lg flex-col items-center rounded-3xl border border-foreground/15 bg-foreground/[0.03] px-8 py-16 text-center backdrop-blur-md">
         <span className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-accent/15 text-accent">
           <CalendarCheck className="h-8 w-8" />
         </span>
@@ -171,7 +171,7 @@ export default function BlueprintForm() {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-2xl border border-white/15 bg-white/5 px-6 py-4 text-left transition-all duration-300 hover:border-accent/50 hover:bg-white/10"
+              className="group flex items-center justify-between rounded-2xl border border-foreground/15 bg-foreground/[0.03] px-6 py-4 text-left transition-all duration-300 hover:border-accent/50 hover:bg-foreground/[0.06]"
             >
               <span className="flex items-center gap-4">
                 <Image
@@ -201,13 +201,13 @@ export default function BlueprintForm() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-xl rounded-3xl border border-white/15 bg-white/5 p-8 backdrop-blur-md sm:p-10">
+    <div className="mx-auto w-full max-w-xl rounded-3xl border border-foreground/15 bg-foreground/[0.03] p-8 backdrop-blur-md sm:p-10">
       <div className="mb-10 flex items-center gap-3">
         {STEPS.map((s, i) => (
           <div key={s.title} className="flex flex-1 flex-col gap-2">
             <div
               className={`h-1 rounded-full transition-colors duration-500 ${
-                i <= step ? "bg-accent" : "bg-white/15"
+                i <= step ? "bg-accent" : "bg-foreground/15"
               }`}
             />
             <span
@@ -301,7 +301,7 @@ export default function BlueprintForm() {
                 <input
                   {...register("fullName")}
                   placeholder="Nombre completo"
-                  className="w-full rounded-xl border border-white/15 bg-white/5 px-5 py-4 text-sm text-foreground placeholder:text-foreground/40 outline-none transition-colors focus:border-accent"
+                  className="w-full rounded-xl border border-foreground/15 bg-foreground/[0.03] px-5 py-4 text-sm text-foreground placeholder:text-foreground/40 outline-none transition-colors focus:border-accent"
                 />
                 {errors.fullName && (
                   <p className="mt-2 text-xs text-red-400">
@@ -313,7 +313,7 @@ export default function BlueprintForm() {
                 <input
                   {...register("email")}
                   placeholder="Correo electrónico"
-                  className="w-full rounded-xl border border-white/15 bg-white/5 px-5 py-4 text-sm text-foreground placeholder:text-foreground/40 outline-none transition-colors focus:border-accent"
+                  className="w-full rounded-xl border border-foreground/15 bg-foreground/[0.03] px-5 py-4 text-sm text-foreground placeholder:text-foreground/40 outline-none transition-colors focus:border-accent"
                 />
                 {errors.email && (
                   <p className="mt-2 text-xs text-red-400">
@@ -325,7 +325,7 @@ export default function BlueprintForm() {
                 <input
                   {...register("phone")}
                   placeholder="Teléfono"
-                  className="w-full rounded-xl border border-white/15 bg-white/5 px-5 py-4 text-sm text-foreground placeholder:text-foreground/40 outline-none transition-colors focus:border-accent"
+                  className="w-full rounded-xl border border-foreground/15 bg-foreground/[0.03] px-5 py-4 text-sm text-foreground placeholder:text-foreground/40 outline-none transition-colors focus:border-accent"
                 />
                 {errors.phone && (
                   <p className="mt-2 text-xs text-red-400">

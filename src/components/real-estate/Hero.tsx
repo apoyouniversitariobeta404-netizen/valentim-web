@@ -53,11 +53,11 @@ export default function Hero() {
         priority
         className="absolute inset-0 h-full w-full object-cover opacity-40"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-accent-navy/80 via-background/70 to-background" />
-      <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-transparent to-background/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0d1730]/85 via-[#0d1730]/55 to-[#0d1730]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0d1730]/60 via-transparent to-[#0d1730]/60" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-6 py-32 text-center sm:px-8">
-        <span className="hero-eyebrow mb-8 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-xs uppercase tracking-[0.25em] text-foreground/90 backdrop-blur-md">
+        <span className="hero-eyebrow mb-8 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-xs uppercase tracking-[0.25em] text-white/90 backdrop-blur-md">
           <Image
             src="/images/logo.jpeg"
             alt="Valentim Servicios Inmobiliarios y Financieros"
@@ -70,7 +70,7 @@ export default function Hero() {
 
         <h1
           ref={headlineRef}
-          className="font-serif text-4xl font-light leading-[1.08] tracking-tight text-foreground sm:text-6xl md:text-7xl"
+          className="font-serif text-4xl font-light leading-[1.08] tracking-tight text-white sm:text-6xl md:text-7xl"
         >
           <span className="hero-line block overflow-hidden">Hoy es un lote.</span>
           <span className="hero-line block overflow-hidden italic text-accent">
@@ -78,7 +78,7 @@ export default function Hero() {
           </span>
         </h1>
 
-        <p className="hero-sub mt-8 max-w-xl text-base font-light leading-relaxed text-foreground/70 sm:text-lg">
+        <p className="hero-sub mt-8 max-w-xl text-base font-light leading-relaxed text-white/70 sm:text-lg">
           Lotes urbanos, rurales y campestres en Melgar, Carmen de Apicalá y Cunday,
           con escritura individual y financiación sin intereses. Le
           acompañamos con un diagnóstico gratuito para encontrar el terreno
@@ -88,7 +88,7 @@ export default function Hero() {
         <div className="hero-cta mt-12 flex flex-col items-center gap-4 sm:flex-row">
           <a
             href="#blueprint"
-            className="group inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-medium uppercase tracking-wider text-background transition-all duration-300 hover:bg-foreground"
+            className="group inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-medium uppercase tracking-wider text-white transition-all duration-300 hover:bg-white hover:text-[#0d1730]"
           >
             Comenzar mi diagnóstico gratuito
             <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
@@ -97,7 +97,7 @@ export default function Hero() {
             href="https://wa.me/573224685454"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 py-4 text-sm font-medium uppercase tracking-wider text-foreground backdrop-blur-md transition-all duration-300 hover:border-white/40 hover:bg-white/10"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 py-4 text-sm font-medium uppercase tracking-wider text-white backdrop-blur-md transition-all duration-300 hover:border-white/40 hover:bg-white/10"
           >
             <MessageCircle className="h-4 w-4" />
             Atención directa por WhatsApp
@@ -105,7 +105,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 animate-bounce text-foreground/40">
+      <div className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 animate-bounce text-white/40">
         <ArrowDown className="h-5 w-5" />
       </div>
     </section>

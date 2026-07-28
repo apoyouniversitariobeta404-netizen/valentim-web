@@ -26,7 +26,7 @@ export default function PropertyCard({ property }: { property: Property }) {
   }, [emblaApi, onSelect]);
 
   return (
-    <article className="property-card group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md transition-all duration-500 hover:border-accent/40 hover:bg-white/[0.07]">
+    <article className="property-card group relative flex flex-col overflow-hidden rounded-3xl border border-foreground/10 bg-foreground/[0.03] backdrop-blur-md transition-all duration-500 hover:border-accent/40 hover:bg-foreground/[0.05]">
       <div className="relative h-72 w-full overflow-hidden">
         <div className="h-full" ref={emblaRef}>
           <div className="flex h-full">
@@ -46,7 +46,7 @@ export default function PropertyCard({ property }: { property: Property }) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-accent-navy/80 via-accent-navy/5 to-accent-navy/10" />
 
         {property.tag && (
-          <span className="absolute left-6 top-6 z-10 rounded-full border border-white/20 bg-black/40 px-4 py-1.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-foreground/90 backdrop-blur-md">
+          <span className="absolute left-6 top-6 z-10 rounded-full border border-white/20 bg-black/40 px-4 py-1.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-white/90 backdrop-blur-md">
             {property.tag}
           </span>
         )}
@@ -57,7 +57,7 @@ export default function PropertyCard({ property }: { property: Property }) {
               type="button"
               aria-label="Foto anterior"
               onClick={() => emblaApi?.scrollPrev()}
-              className="absolute left-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-foreground/80 opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100"
+              className="absolute left-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white/90 opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -65,7 +65,7 @@ export default function PropertyCard({ property }: { property: Property }) {
               type="button"
               aria-label="Foto siguiente"
               onClick={() => emblaApi?.scrollNext()}
-              className="absolute right-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-foreground/80 opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100"
+              className="absolute right-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white/90 opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -83,7 +83,7 @@ export default function PropertyCard({ property }: { property: Property }) {
           </>
         )}
 
-        <span className="absolute right-6 top-6 z-10 text-[0.65rem] uppercase tracking-[0.25em] text-foreground/70">
+        <span className="absolute right-6 top-6 z-10 rounded-full bg-black/40 px-3 py-1 text-[0.65rem] uppercase tracking-[0.25em] text-white/80 backdrop-blur-md">
           {property.type}
         </span>
       </div>
@@ -113,7 +113,7 @@ export default function PropertyCard({ property }: { property: Property }) {
           </span>
         </div>
 
-        <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-5">
+        <div className="mt-auto flex items-center justify-between border-t border-foreground/10 pt-5">
           <span className="font-serif text-lg text-accent">
             {property.price}
           </span>
