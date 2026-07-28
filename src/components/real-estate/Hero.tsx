@@ -53,7 +53,7 @@ export default function Hero() {
         priority
         className="absolute inset-0 h-full w-full object-cover opacity-40"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-background" />
+      <div className="absolute inset-0 bg-gradient-to-b from-accent-navy/80 via-background/70 to-background" />
       <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-transparent to-background/80" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-6 py-32 text-center sm:px-8">
@@ -79,7 +79,7 @@ export default function Hero() {
         </h1>
 
         <p className="hero-sub mt-8 max-w-xl text-base font-light leading-relaxed text-foreground/70 sm:text-lg">
-          Lotes urbanos y campestres en Melgar, Carmen de Apicalá y Cunday,
+          Lotes urbanos, rurales y campestres en Melgar, Carmen de Apicalá y Cunday,
           con escritura individual y financiación sin intereses. Le
           acompañamos con un diagnóstico gratuito para encontrar el terreno
           donde construirá la casa que imagina para su familia.

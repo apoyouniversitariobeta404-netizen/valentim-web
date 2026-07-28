@@ -43,7 +43,7 @@ export default function PropertyCard({ property }: { property: Property }) {
             ))}
           </div>
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-black/10" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-accent-navy/80 via-accent-navy/5 to-accent-navy/10" />
 
         {property.tag && (
           <span className="absolute left-6 top-6 z-10 rounded-full border border-white/20 bg-black/40 px-4 py-1.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-foreground/90 backdrop-blur-md">
